@@ -1,0 +1,58 @@
+#Backtracking
+
+def is_safe(board, row, col): 
+    for i in range(row): 
+        if board[i] == col or abs(board[i] - col) == abs(i - row): 
+            return False 
+    return True 
+ 
+ 
+def n_queens(board, row, n): 
+    if row == n: 
+        print(board) 
+        return 
+ 
+    for col in range(n): 
+        if is_safe(board, row, col): 
+            board[row] = col 
+            n_queens(board, row + 1, n) 
+            board[row] = -1   
+ 
+ 
+n = 4 
+board = [-1] * n 
+n_queens(board, 0, n) 
+
+
+#Branch & Bound
+
+def solve(n):
+    def place(row):
+        if row == n:
+            print(board)
+            return
+
+        for col in range(n):
+            if not cols[col] and not d1[row + col] and not d2[row - col + n - 1]:
+
+                board[row] = col
+                cols[col] = True
+                d1[row + col] = True
+                d2[row - col + n - 1] = True
+
+                place(row + 1)
+
+                # backtrack
+                board[row] = -1
+                cols[col] = False
+                d1[row + col] = False
+                d2[row - col + n - 1] = False
+
+    board = [-1] * n
+    cols = [False] * n
+    d1 = [False] * (2 * n)
+    d2 = [False] * (2 * n)
+
+    place(0)
+
+solve(4)

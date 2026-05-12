@@ -1,0 +1,41 @@
+def dijkstra_simple(graph, start):
+    n = len(graph)
+    dist = [9999] * n
+    visited = [False] * n
+    dist[start] = 0
+
+    for _ in range(n):
+        min_dist = 9999
+        u = -1
+
+        for i in range(n):
+            if not visited[i] and dist[i] < min_dist:
+                min_dist = dist[i]
+                u = i
+
+        if u == -1:
+            break
+
+        visited[u] = True
+
+        for v in range(n):
+            if graph[u][v] != 0 and not visited[v]:
+                if dist[u] + graph[u][v] < dist[v]:
+                    dist[v] = dist[u] + graph[u][v]
+
+    print("Shortest Distance from A:")
+    print("A:", dist[0], "B:", dist[1], "C:", dist[2],
+          "D:", dist[3], "E:", dist[4], "F:", dist[5])
+
+graph = [
+
+ [0, 4, 5, 0, 0, 0],  # A
+ [4, 0,11, 9, 7, 0],  # B
+ [5,11, 0, 0, 3, 0],  # C
+ [0, 9, 0, 0,13, 2],  # D
+ [0, 7, 3,13, 0, 6],  # E
+ [0, 0, 0, 2, 6, 0]   # F
+]
+
+# Start from A (index 0)
+dijkstra_simple(graph, 0)

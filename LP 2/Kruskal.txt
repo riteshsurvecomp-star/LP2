@@ -1,0 +1,40 @@
+def kruskal(vertices, edges):
+    edges.sort(key=lambda x: x[2])  # sort by weight
+    parent = {v: v for v in vertices}
+
+    def find(v):
+        if parent[v] != v:
+            parent[v] = find(parent[v])
+        return parent[v]
+
+    def union(u, v):
+        parent[find(u)] = find(v)
+
+    cost = 0
+    print("Edge : Weight")
+
+    for u, v, w in edges:
+        if find(u) != find(v):
+            print(u, "-", v, ":", w)
+            cost += w
+            union(u, v)
+
+    print("Total Cost:", cost)
+
+
+# 🔹 Vertices (as per your diagram)
+vertices = [0,1,2,3,4,5,6,7,8]
+
+# 🔹 Edges (from your image)
+edges = [
+    (0,1,4), (0,7,8),
+    (1,2,8), (1,7,11),
+    (2,3,7), (2,8,2), (2,5,4),
+    (3,4,9), (3,5,14),
+    (4,5,10),
+    (5,6,2),
+    (6,7,1), (6,8,6),
+    (7,8,7)
+]
+
+kruskal(vertices, edges)

@@ -1,0 +1,56 @@
+import heapq
+
+# Graph
+graph = {
+    'A': [('B', 4), ('C', 3)],
+    'B': [('F', 5), ('E', 12)],
+    'C': [('E', 10), ('D', 7)],
+    'D': [('E', 2)],
+    'E': [('Z', 5)],
+    'F': [('Z', 16)],
+    'Z': []
+}
+
+# Heuristic
+h = {
+    'A': 14, 
+    'B': 12,
+    'C': 11,
+    'D': 6,
+    'E': 4,
+    'F': 11,
+    'Z': 0
+}
+
+def astar(start, goal):
+    pq = [(0, start)]
+    g = {start: 0}
+    parent = {start: None}
+
+    while pq:
+        f, node = heapq.heappop(pq)
+
+        if node == goal:
+            path = []
+            while node:
+                path.append(node)
+                node = parent[node]
+            return path[::-1], g[goal]   # 👈 return cost also
+
+        for neigh, cost in graph[node]:
+            new_g = g[node] + cost
+
+            if neigh not in g or new_g < g[neigh]:
+                g[neigh] = new_g
+                f = new_g + h[neigh]
+                heapq.heappush(pq, (f, neigh))
+                parent[neigh] = node
+
+    return None
+
+
+# Run
+path, cost = astar('A', 'Z')
+
+print("Path:", path)
+print("Minimum Cost:", cost)
