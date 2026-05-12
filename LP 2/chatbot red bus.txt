@@ -1,0 +1,34 @@
+def redbus_chatbot():
+    print("Welcome to RedBus Chatbot!")
+    print("Type 'exit' to end chat.\n")
+
+    while True:
+        user = input("You: ").lower()
+
+        if user == "hi" or user == "hello":
+            print("Bot: Hello! Welcome to RedBus. How can I help you?")
+
+        elif "ticket" in user or "book" in user:
+            print("Bot: You can book a bus ticket by entering source, destination, and date.")
+
+        elif "cancel" in user:
+            print("Bot: To cancel a ticket, go to 'My Bookings' and select cancel ticket.")
+
+        elif "refund" in user:
+            print("Bot: Refund amount will be credited within 5-7 working days.")
+
+        elif "bus timing" in user or "timing" in user:
+            print("Bot: Please enter your route to check bus timings.")
+
+        elif "fare" in user or "price" in user:
+            print("Bot: Ticket fare depends on route and bus type.")
+
+        elif user == "exit":
+            print("Bot: Thank you for using RedBus Chatbot!")
+            break
+
+        else:
+            print("Bot: Sorry, I didn't understand. Please try again.")
+
+# Run chatbot
+redbus_chatbot()
